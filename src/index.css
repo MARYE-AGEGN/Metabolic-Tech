@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-color: #0A0A0B;
+  --text-color: #E2E2E5;
+  --scrollbar-track-color: #0A0A0B;
+  --scrollbar-thumb-color: #2D2D30;
+
+  --slate-950: #0A0A0B;
+  --slate-900: #161618;
+  --slate-850: #232326;
+  --slate-800: #2D2D30;
+  --slate-700: #404044;
+  --slate-600: #71717A;
+  --slate-550: #828288;
+  --slate-500: #A1A1AA;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E2E5;
+  --slate-100: #F4F4F5;
+
+  --emerald-500: #3B82F6;
+  --emerald-400: #60A5FA;
+  --emerald-300: #93C5FD;
+  --emerald-600: #2563EB;
+  --emerald-700: #1D4ED8;
+  --emerald-950: #111827;
+
+  --blue-400: #3B82F6;
+  --blue-500: #2563EB;
+}
+
+:root.light, html.light {
+  --bg-color: #F8FAFC;
+  --text-color: #0F172A;
+  --scrollbar-track-color: #F1F5F9;
+  --scrollbar-thumb-color: #CBD5E1;
+
+  --slate-950: #F1F5F9;
+  --slate-900: #FFFFFF;
+  --slate-850: #E2E8F0;
+  --slate-800: #CBD5E1;
+  --slate-700: #94A3B8;
+  --slate-600: #64748B;
+  --slate-550: #475569;
+  --slate-500: #475569;
+  --slate-400: #334155;
+  --slate-300: #1E293B;
+  --slate-200: #0F172A;
+  --slate-100: #020617;
+
+  --emerald-500: #2563EB;
+  --emerald-400: #3B82F6;
+  --emerald-300: #60A5FA;
+  --emerald-600: #1D4ED8;
+  --emerald-700: #1E40AF;
+  --emerald-950: #EFF6FF;
+
+  --blue-400: #2563EB;
+  --blue-500: #1D4ED8;
+}
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+  --color-slate-950: var(--slate-950);
+  --color-slate-900: var(--slate-900);
+  --color-slate-850: var(--slate-850);
+  --color-slate-800: var(--slate-800);
+  --color-slate-700: var(--slate-700);
+  --color-slate-600: var(--slate-600);
+  --color-slate-550: var(--slate-550);
+  --color-slate-500: var(--slate-500);
+  --color-slate-400: var(--slate-400);
+  --color-slate-300: var(--slate-300);
+  --color-slate-200: var(--slate-200);
+  --color-slate-100: var(--slate-100);
+
+  --color-emerald-500: var(--emerald-500);
+  --color-emerald-400: var(--emerald-400);
+  --color-emerald-300: var(--emerald-300);
+  --color-emerald-600: var(--emerald-600);
+  --color-emerald-700: var(--emerald-700);
+  --color-emerald-950: var(--emerald-950);
+
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-red-400: #EF4444;
+  --color-yellow-500: #EAB308;
+  --color-amber-400: #F59E0B;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Inter", sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track-color);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb-color);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald-500);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out;
+}
+
+.stat-card-accent-border {
+  border-left: 4px solid var(--emerald-500);
+}
+
+.stat-card-amber-border {
+  border-left: 4px solid #F59E0B;
+}
+
+.stat-card-green-border {
+  border-left: 4px solid #10B981;
+}
+
+.rounded-2xl {
+  border-radius: 12px !important;
+}
+
+.rounded-xl {
+  border-radius: 8px !important;
+}
+
+.rounded-lg {
+  border-radius: 6px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--emerald-500) !important;
+  box-shadow: 0 0 0 1px var(--emerald-500) !important;
+}
